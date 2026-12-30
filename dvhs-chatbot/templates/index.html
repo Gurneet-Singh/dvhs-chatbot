@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DVHS AI Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='markdown.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>DVHS AI Assistant</h1>
+      <p>Answers from the Dougherty Valley High School website</p>
+    </div>
+    <div class="header-actions">
+      <button id="new-chat" type="button">New chat</button>
+      <span class="version">Version {{ version }}</span>
+    </div>
+  </header>
+
+  <main id="chat" aria-live="polite">
+    <section id="welcome">
+      <h2>What do you want to know about DVHS?</h2>
+      <div id="suggestions">
+        <button type="button">What is the bell schedule?</button>
+        <button type="button">When is the next school break?</button>
+        <button type="button">What clubs can I join?</button>
+        <button type="button">How do I contact the counseling office?</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <form id="form">
+      <label for="question" class="visually-hidden">Your question</label>
+      <textarea id="question" rows="1" maxlength="{{ max_length }}"
+                placeholder="Ask about schedules, events, clubs, staff…"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <p>AI can make mistakes. Check with the school for anything important.</p>
+  </footer>
+</body>
+</html>
